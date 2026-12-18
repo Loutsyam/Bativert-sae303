@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bativert</title>
+  <meta name="description" content="Comment le climat, la géographie et les traditions ont façonné nos maisons : un site dataviz en scrollytelling.">
+
+  <link rel="icon" type="image/png" href="img/logo-bativert.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;800&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- GSAP + ScrollTrigger -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+
+  <!-- ===================== NAVIGATION ===================== -->
+  <nav class="nav" aria-label="Navigation principale">
+    <a class="nav__brand" href="#top">
+      <img class="nav__brand-logo" src="img/logo-bativert.png" alt="">
+      <span class="nav__brand-name">Bativert</span>
+    </a>
+    <div class="nav__links">
+      <a class="nav__link" href="#rassembler">Se rassembler</a>
+      <a class="nav__link" href="#risques">Risques</a>
+      <a class="nav__link" href="#chaleur">Chaleur</a>
+      <a class="nav__link" href="#pollution">Pollution</a>
+      <a class="nav__link" href="#agir">Agir</a>
+    </div>
+    <button class="btn btn--small" type="button" id="sound-toggle" aria-pressed="false">Son : coupé</button>
+  </nav>
+
+  <!-- ===================== HÉRO ===================== -->
+  <header class="hero" id="top">
+    <div class="container hero__inner">
+      <div>
+        <h1 class="hero__title">Comment le climat, la géographie et les traditions ont façonné nos maisons ?</h1>
+        <p class="hero__text">9 000 ans d'habitat européen, racontés en chiffres et en animations.</p>
+        <a class="btn btn--sand" href="#rassembler">Découvrir</a>
+      </div>
+      <div class="hero__blob">
+        <img class="hero__house hero__house--hutte" src="img/hutte.png" alt="Hutte au toit de chaume">
+        <img class="hero__house hero__house--colombages" src="img/colombages.png" alt="Maison à colombages">
+        <img class="hero__house hero__house--haussmann" src="img/haussmann.png" alt="Immeuble haussmannien">
+        <img class="hero__house hero__house--tour" src="img/tour.png" alt="Tour de logements en béton">
+        <img class="hero__house hero__house--vert" src="img/immeuble-vert.png" alt="Immeuble végétalisé">
+        <div class="hero__ground"></div>
+      </div>
+    </div>
+    <svg class="wave wave--sand" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 C240 90 480 0 720 40 S1200 80 1440 30 V90 H0Z"/></svg>
+  </header>
+
+  <main>
+    <!-- ===================== CHAPITRE 1 ===================== -->
+    <section class="chapter chapter--sand" id="rassembler">
+      <div class="container">
+        <header class="chapter__header">
+          <p class="chapter__num">Chapitre 1</p>
+          <h2 class="chapter__title">Se rassembler</h2>
+          <p>Des hameaux dispersés aux grandes villes : les gens se regroupent.</p>
+        </header>
+      </div>
+
+      <div class="scene"><div class="scene__stage scene__stage--a4" id="stage-gather"></div></div>
+
+      <div class="container">
+        <div class="stat">
+          <div class="stat__figure">
+            <p class="stat__value">75 %</p>
+            <p class="stat__text">des Européens vivent en ville aujourd'hui, contre 12 % en 1800.</p>
+            <p class="stat__source">Sources : P. Bairoch, Agence européenne pour l'environnement</p>
+          </div>
+          <div class="card">
+            <div class="chart-bars">
+              <div class="chart-bars__row"><span>1800</span><span class="chart-bars__track"><span class="chart-bars__fill" data-width="12"></span></span><span>12 %</span></div>
+              <div class="chart-bars__row"><span>1900</span><span class="chart-bars__track"><span class="chart-bars__fill" data-width="38"></span></span><span>38 %</span></div>
+              <div class="chart-bars__row"><span>Aujourd'hui</span><span class="chart-bars__track"><span class="chart-bars__fill" data-width="75"></span></span><span>75 %</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="stat stat--reverse">
+          <div class="stat__figure">
+            <p class="stat__value">2 / 3</p>
+            <p class="stat__text">des logements ont été construits avant 1974.</p>
+            <p class="stat__source">Source : INSEE</p>
+          </div>
+          <div class="card"><svg class="chart-donut" data-percent="67" viewBox="0 0 120 120" role="img" aria-label="67 %"></svg></div>
+        </div>
+      </div>
+      <svg class="wave wave--blue" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30 C300 90 560 0 860 45 S1260 70 1440 25 V90 H0Z"/></svg>
+    </section>
+
+    <!-- ===================== CHAPITRE 2 ===================== -->
+    <section class="chapter chapter--blue" id="risques">
+      <div class="container">
+        <header class="chapter__header">
+          <p class="chapter__num">Chapitre 2</p>
+          <h2 class="chapter__title">Les risques</h2>
+          <p>Inondations, tempêtes, sécheresses, séismes : nos maisons sont exposées.</p>
+        </header>
+      </div>
+
+      <div class="scene"><div class="scene__stage" id="stage-risks"></div></div>
+      <div class="scene"><div class="scene__stage" id="stage-cost"></div></div>
+
+      <div class="container">
+        <div class="stat">
+          <div class="stat__figure">
+            <p class="stat__value">2 / 3</p>
+            <p class="stat__text">des 36 000 communes exposées à au moins un risque naturel.</p>
+            <p class="stat__source">Source : Géorisques</p>
+          </div>
+          <div class="card"><svg class="chart-donut" data-percent="67" viewBox="0 0 120 120" role="img" aria-label="67 %"></svg></div>
+        </div>
+        <div class="stat stat--reverse">
+          <div class="stat__figure">
+            <p class="stat__value">10,4 M</p>
+            <p class="stat__text">de maisons exposées au retrait-gonflement des argiles, qui fissure les murs.</p>
+            <p class="stat__source">Source : ministère de la Transition écologique</p>
+          </div>
+          <div class="card"><div class="chart-waffle" data-count="10"></div><small class="card__legend">1 carré = 1 million de maisons</small></div>
+        </div>
+      </div>
+      <svg class="wave wave--red" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50 C260 0 520 90 820 40 S1240 10 1440 50 V90 H0Z"/></svg>
+    </section>
+
+    <!-- ===================== CHAPITRE 3 ===================== -->
+    <section class="chapter chapter--red" id="chaleur">
+      <div class="container">
+        <header class="chapter__header">
+          <p class="chapter__num">Chapitre 3</p>
+          <h2 class="chapter__title">La chaleur monte</h2>
+          <p>La Terre se réchauffe, et l'intérieur de nos maisons aussi.</p>
+        </header>
+      </div>
+
+      <div class="scene"><div class="scene__stage" id="stage-heat"></div></div>
+
+      <div class="container">
+        <div class="stat">
+          <div class="stat__figure">
+            <p class="stat__value">+1,7 °C</p>
+            <p class="stat__text">en France depuis 1900.</p>
+            <p class="stat__source">Source : Météo-France</p>
+          </div>
+          <div class="card">
+            <div class="chart-bars">
+              <div class="chart-bars__row"><span>1900</span><span class="chart-bars__track"><span class="chart-bars__fill" data-width="6"></span></span><span>0,1 °C</span></div>
+              <div class="chart-bars__row"><span>Aujourd'hui</span><span class="chart-bars__track"><span class="chart-bars__fill" data-width="94"></span></span><span>1,7 °C</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="stat stat--reverse">
+          <div class="stat__figure">
+            <p class="stat__value">48 %</p>
+            <p class="stat__text">des logements français mal adaptés aux fortes chaleurs.</p>
+          </div>
+          <div class="card"><svg class="chart-donut" data-percent="48" viewBox="0 0 120 120" role="img" aria-label="48 %"></svg></div>
+        </div>
+      </div>
+      <svg class="wave wave--grey" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 35 C320 85 620 5 900 45 S1280 75 1440 35 V90 H0Z"/></svg>
+    </section>
+
+    <!-- ===================== CHAPITRE 4 ===================== -->
+    <section class="chapter chapter--grey" id="pollution">
+      <div class="container">
+        <header class="chapter__header">
+          <p class="chapter__num">Chapitre 4</p>
+          <h2 class="chapter__title">Construire pollue</h2>
+          <p>Sable, gravier, béton : bâtir a un coût pour la planète.</p>
+        </header>
+      </div>
+
+      <div class="scene"><div class="scene__stage scene__stage--a4-landscape" id="stage-pollution"></div></div>
+
+      <div class="container">
+        <div class="stat stat--reverse">
+          <div class="stat__figure">
+            <p class="stat__value">15 %</p>
+            <p class="stat__text">des émissions de gaz à effet de serre.</p>
+          </div>
+          <div class="card"><svg class="chart-donut" data-percent="15" viewBox="0 0 120 120" role="img" aria-label="15 %"></svg></div>
+        </div>
+        <div class="stat">
+          <div class="stat__figure">
+            <p class="stat__value">3,9 M</p>
+            <p class="stat__text">de logements classés F ou G (passoires thermiques).</p>
+            <p class="stat__source">Source : ministère de la Transition écologique</p>
+          </div>
+          <div class="card"><div class="chart-waffle" data-count="39"></div><small class="card__legend">1 carré = 100 000 logements</small></div>
+        </div>
+        <div class="stat stat--reverse">
+          <div class="stat__figure">
+            <p class="stat__value">20 000 à 30 000 ha</p>
+            <p class="stat__text">de sols naturels bétonnés chaque année en France.</p>
+            <p class="stat__source">Source : Assemblée nationale</p>
+          </div>
+          <div class="card"><div class="chart-waffle" data-count="25"></div><small class="card__legend">1 carré = 1 000 hectares</small></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== TRANSITION ===================== -->
+    <section class="transition">
+      <h2 class="transition__title">Le nuage de pollution laisse place à la forêt</h2>
+      <div class="scene"><div class="scene__stage scene__stage--on-dark" id="stage-forest"></div></div>
+      <svg class="wave wave--green" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 45 C280 0 600 90 880 40 S1260 20 1440 55 V90 H0Z"/></svg>
+    </section>
+
+    <!-- ===================== CHAPITRE 5 ===================== -->
+    <section class="chapter chapter--green" id="agir">
+      <div class="container">
+        <header class="chapter__header">
+          <p class="chapter__num">Chapitre 5</p>
+          <h2 class="chapter__title">Agir</h2>
+          <p>Des gestes au quotidien et des lois pour construire mieux.</p>
+        </header>
+        <div class="stat">
+          <div class="stat__figure">
+            <p class="stat__value">10 gestes</p>
+            <p class="stat__text">de l'ADEME pour consommer moins d'énergie chez soi.</p>
+            <p class="stat__source">Source : ADEME</p>
+          </div>
+          <div class="card"><div class="chart-gestures" data-count="10"></div></div>
+        </div>
+        <div class="stat stat--reverse">
+          <div class="stat__figure">
+            <p class="stat__value">66 %</p>
+            <p class="stat__text">de l'énergie d'un ménage part dans le chauffage.</p>
+            <p class="stat__source">Source : ADEME</p>
+          </div>
+          <div class="card"><svg class="chart-donut" data-percent="66" viewBox="0 0 120 120" role="img" aria-label="66 %"></svg></div>
+        </div>
+        <div class="stat">
+          <div class="stat__figure">
+            <p class="stat__value">15 kWh/m²</p>
+            <p class="stat__text">par an pour une maison passive (la première : Darmstadt, 1991).</p>
+            <p class="stat__source">Source : Passivhaus Institut</p>
+          </div>
+          <div class="card"><img class="card__image" src="img/maison-enterree.png" alt="Maison bioclimatique enterrée"></div>
+        </div>
+      </div>
+      <svg class="wave wave--ink" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 C300 90 600 0 900 40 S1250 80 1440 30 V90 H0Z"/></svg>
+    </section>
+  </main>
+
+  <!-- ===================== PIED DE PAGE ===================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__brand">
+        <img class="footer__brand-logo" src="img/logo-bativert-clair.png" alt="Logo Bativert">
+        <span class="footer__brand-name">Bativert</span>
+      </div>
+      <h2 class="footer__title">Habiter demain</h2>
+      <p class="footer__text">Le climat a toujours façonné nos maisons. À nous de construire celles de demain.</p>
+      <div class="footer__cols">
+        <div class="footer__col">
+          <h3 class="footer__heading">Chapitres</h3>
+          <ul class="footer__list">
+            <li><a class="footer__link" href="#rassembler">Se rassembler</a></li>
+            <li><a class="footer__link" href="#risques">Les risques</a></li>
+            <li><a class="footer__link" href="#chaleur">La chaleur monte</a></li>
+            <li><a class="footer__link" href="#pollution">Construire pollue</a></li>
+            <li><a class="footer__link" href="#agir">Agir</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__partners">
+        <p class="footer__heading">Données issues notamment de</p>
+        <ul class="footer__logos">
+          <li class="footer__logo-card"><img class="footer__logo" src="img/logo-republique-francaise.png" alt="République française"></li>
+          <li class="footer__logo-card"><img class="footer__logo" src="img/logo-ademe.png" alt="ADEME, Agence de la transition écologique"></li>
+        </ul>
+      </div>
+      <div class="footer__bottom">
+        <span>© 2026 Bativert · Tous droits réservés</span>
+        <a class="btn btn--sand" href="#top">Remonter ↑</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
