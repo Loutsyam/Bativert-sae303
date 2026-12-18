@@ -39,6 +39,10 @@ habiter-le-climat/
 
 Les variables CSS (couleurs, polices) sont dans `:root`. Dans les scènes, les tailles sont en **`cqw`** (container query : % de la largeur du plateau) pour que tout garde les mêmes proportions quelle que soit la taille d'écran.
 
+## Responsive : mobile first
+
+Les styles de base sont ceux du mobile (wireframe 390 px), puis des `@media (min-width: …)` enrichissent la mise en page : 641px (pied de page en 3 colonnes), 761px (deux colonnes, scènes plein écran), 821px (liens de navigation). Sur mobile, les scènes gardent leur hauteur naturelle et sont figées au centre de l'écran.
+
 ## Fonctionnement des animations (`js/main.js`)
 
 1. **`Build`** pose les illustrations de chaque scène (positions en % du plateau).

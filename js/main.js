@@ -320,11 +320,11 @@
       const costPanel = addPanel(stage, 4, 6, panelHTML('<span data-role="count">0</span> €',
         'le coût moyen d\'une réparation après un sinistre : le prix d\'une voiture', 'Sources : France Assureurs, CCR'));
       const insurerPanel = addPanel(stage, 70, 6,
-        `Dégâts climatiques payés par les assureurs, par an${miniBarsHTML([['1982-89', 1.5], ['2020-24', 5.6]], 6, ' Md€')}<small class="data-panel__source">Source : France Assureurs</small>`);
+        `Dégâts climatiques payés par les assureurs, par an${miniBarsHTML([['1982-89', 1.5], ['2020-24', 5.6]], 6, ' Md€')}<small class="data-panel__source">Source : France Assureurs</small>`, 'data-panel data-panel--insurer');
 
       const scale = addImage(stage, 'balance', 'Balance', 30, 15.6, 38.5);
       const purse = addImage(stage, 'porte-monnaie', 'Porte-monnaie', 29.5, 36, 9);
-      const car = addImage(stage, 'voiture', 'Voiture', 54, -30, 15.7);
+      const car = addImage(stage, 'voiture', 'Voiture', 54, -60, 15.7);
 
       return { costPanel, insurerPanel, scale, purse, car };
     },
@@ -471,7 +471,8 @@
       animation: tl,
       trigger: stage.parentElement,
       pin: true,
-      start: 'top top',
+      // mobile : scène compacte figée au centre ; grand écran : scène plein écran
+      start: () => (window.matchMedia('(min-width: 761px)').matches ? 'top top' : 'center center'),
       end: `+=${Math.round(tl.duration() * scrollPerSecond)}%`,
       scrub: CONFIG.scrub,
       onUpdate: (self) => {
@@ -587,7 +588,7 @@
       const bars = $$('.mini-bars__bar', s.insurerPanel);
 
       tl.set([s.scale, s.purse], { opacity: 0 }, 0)
-        .set(s.car, { top: '-30%', scale: 1.1 }, 0)
+        .set(s.car, { top: '-60%', scale: 1.1 }, 0)
         .call(cue('portemonnaie'), null, 0.4).to([s.scale, s.purse], { opacity: 1, duration: 0.6 }, 0.4)
         .to(s.car, { top: '21%', duration: 0.7, ease: 'power2.in' }, 1.5)
         .to(s.car, { top: '37.6%', scale: 1, duration: 0.6, ease: 'bounce.out' }, 2.2)
